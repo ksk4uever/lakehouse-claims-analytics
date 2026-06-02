@@ -1,0 +1,7 @@
+# Local runtime (no Java needed) — runs the gold marts on DuckDB
+duckdb>=0.9.0
+pandas>=1.5.0
+pytest>=7.0.0
+
+# Spark / Delta path (Databricks-equivalent). Requires a Java 8/11/17 runtime.
+# Install with:  pip install -r requirements-spark.txt

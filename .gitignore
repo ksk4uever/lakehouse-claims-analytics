@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# generated data + local engines
+data/
+spark-warehouse/
+metastore_db/
+derby.log
+*.duckdb
+
+.DS_Store
+.idea/
+.vscode/

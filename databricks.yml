@@ -1,0 +1,42 @@
+# Databricks Asset Bundle (DAB) — deploys the claims Lakehouse as a job + DLT
+# pipeline. Deploy with:  databricks bundle deploy -t dev
+bundle:
+  name: claims-lakehouse
+
+variables:
+  raw_path:
+    description: Landing location for raw claims CSVs (a Unity Catalog Volume).
+    default: /Volumes/main/claims/landing
+
+resources:
+  pipelines:
+    claims_medallion:
+      name: claims-medallion-dlt
+      catalog: main
+      target: claims
+      configuration:
+        claims.raw_path: ${var.raw_path}
+      libraries:
+        - file:
+            path: ./databricks/dlt_pipeline.py
+      development: true
+
+  jobs:
+    claims_refresh:
+      name: claims-medallion-refresh
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: America/New_York
+      tasks:
+        - task_key: run_dlt
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.claims_medallion.id}
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+    variables:
+      raw_path: /Volumes/main/claims/landing
